@@ -10,16 +10,16 @@ ScalpelSpace SPI-CAN breakout (MCP2518FD).
 
 <!-- TOC -->
 * [scalpelspace_bus](#scalpelspace_bus)
-  * [1 Overview](#1-overview)
-  * [2 Installation](#2-installation)
-  * [3 Hardware](#3-hardware)
-  * [4 Node ID Allocation and Device Binding](#4-node-id-allocation-and-device-binding)
-    * [4.1 Allocator Role](#41-allocator-role)
-    * [4.2 Assignment Strategies](#42-assignment-strategies)
-    * [4.3 Mixed-Device Buses](#43-mixed-device-buses)
-  * [5 Library Architecture](#5-library-architecture)
-    * [5.2 Custom Transports](#52-custom-transports)
-  * [6 Limitations](#6-limitations)
+    * [1 Overview](#1-overview)
+    * [2 Installation](#2-installation)
+    * [3 Hardware](#3-hardware)
+    * [4 Node ID Allocation and Device Binding](#4-node-id-allocation-and-device-binding)
+        * [4.1 Allocator Role](#41-allocator-role)
+        * [4.2 Assignment Strategies](#42-assignment-strategies)
+        * [4.3 Mixed-Device Buses](#43-mixed-device-buses)
+    * [5 Library Architecture](#5-library-architecture)
+        * [5.2 Custom Transports](#52-custom-transports)
+    * [6 Limitations](#6-limitations)
 <!-- TOC -->
 
 </details>
