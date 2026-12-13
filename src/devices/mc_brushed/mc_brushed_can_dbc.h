@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/mc_brushed_driver
- * Version: a1567e7 (ref: v0.2.0)
+ * Version: aba0d51 (ref: v0.3.0)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -41,10 +41,10 @@ typedef enum {
   MC_BRUSHED_CAN_DBC_IDX_ENCODER_CONFIG_RESPONSE = 10,
   MC_BRUSHED_CAN_DBC_IDX_DATETIME_SET = 11,
   MC_BRUSHED_CAN_DBC_IDX_DATETIME_GET = 12,
-  MC_BRUSHED_CAN_DBC_IDX_DATETIME_GET_RESPONSE = 13,
+  MC_BRUSHED_CAN_DBC_IDX_DATETIME_RESPONSE = 13,
   MC_BRUSHED_CAN_DBC_IDX_RGB_LED_SET = 14,
   MC_BRUSHED_CAN_DBC_IDX_VERSION_GET = 15,
-  MC_BRUSHED_CAN_DBC_IDX_VERSION_GET_RESPONSE = 16,
+  MC_BRUSHED_CAN_DBC_IDX_VERSION_RESPONSE = 16,
 
   MC_BRUSHED_CAN_DBC_IDX_COUNT // Total message count.
 } mc_brushed_can_dbc_index_t;

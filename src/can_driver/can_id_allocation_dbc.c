@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/can_driver
- * Version: 2287e60 (ref: v0.6.0)
+ * Version: 3329259 (ref: v0.7.0)
  * Synced by CI tooling.
  *******************************************************************************
  */

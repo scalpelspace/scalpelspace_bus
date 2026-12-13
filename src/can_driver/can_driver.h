@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/can_driver
- * Version: 2287e60 (ref: v0.6.0)
+ * Version: 3329259 (ref: v0.7.0)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -44,7 +44,8 @@ typedef struct {
  *   1. can_rx_handler_t: For decoding received CAN messages.
  *   2. can_tx_handler_t: For encoding data into CAN messages for transmission.
  */
-typedef void (*can_rx_handler_t)(can_header_t *header, uint8_t *data);
+typedef void (*can_rx_handler_t)(const can_header_t *header,
+                                 const uint8_t *data);
 typedef void (*can_tx_handler_t)(uint8_t *data_out);
 
 /**

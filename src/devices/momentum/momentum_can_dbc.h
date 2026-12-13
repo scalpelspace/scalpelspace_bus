@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/momentum_driver
- * Version: a9b0c61 (ref: v0.5.0)
+ * Version: f175237 (ref: v0.6.0)
  * Synced by CI tooling.
  *******************************************************************************
  */

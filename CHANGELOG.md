@@ -40,3 +40,10 @@
     - Honour nodes with a fixed (hardcoded) node ID: their node ID is taken out
       of the assignable pool and they are never sent an assignment.
 - Add `ScalpelBusNode::reserved`, set for nodes holding a fixed node ID.
+
+---
+
+## [v0.2.1 (TBD)](https://github.com/scalpelspace/scalpelspace_bus/releases/tag/v0.2.1)
+
+- Update vendored sources for `can_driver` v0.7.0: `momentum_driver` v0.6.0,
+  `mc_stepper_driver` v0.4.0 and `mc_brushed_driver` v0.3.0.

@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/mc_brushed_driver
- * Version: a1567e7 (ref: v0.2.0)
+ * Version: aba0d51 (ref: v0.3.0)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -886,7 +886,7 @@ static const can_signal_t datetime_set_signals[7] = {
     },
 };
 
-static const can_signal_t datetime_get_response_signals[7] = {
+static const can_signal_t datetime_response_signals[7] = {
     {
         .name = "year",
         .start_bit = 0,
@@ -1022,7 +1022,7 @@ static const can_signal_t rgb_led_set_signals[3] = {
     },
 };
 
-static const can_signal_t version_get_response_signals[4] = {
+static const can_signal_t version_response_signals[4] = {
     {
         .name = "version_major",
         .start_bit = 0,
@@ -1211,13 +1211,13 @@ const can_message_t mc_brushed_dbc_messages[] = {
         .signal_count = 0,
     },
     {
-        .name = "datetime_get_response",
+        .name = "datetime_response",
         .message_id = 448,
         .id_mask = 0xFFFFFFFF,
         .dlc = 7,
         .rx_handler = 0, // (can_rx_handler_t)my_rx_handler_func,
         .tx_handler = 0, // (can_tx_handler_t)my_tx_handler_func,
-        .signals = datetime_get_response_signals,
+        .signals = datetime_response_signals,
         .signal_count = 7,
     },
     {
@@ -1241,13 +1241,13 @@ const can_message_t mc_brushed_dbc_messages[] = {
         .signal_count = 0,
     },
     {
-        .name = "version_get_response",
+        .name = "version_response",
         .message_id = 992,
         .id_mask = 0xFFFFFFFF,
         .dlc = 4,
         .rx_handler = 0, // (can_rx_handler_t)my_rx_handler_func,
         .tx_handler = 0, // (can_tx_handler_t)my_tx_handler_func,
-        .signals = version_get_response_signals,
+        .signals = version_response_signals,
         .signal_count = 4,
     },
 };
