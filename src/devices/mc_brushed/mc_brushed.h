@@ -35,6 +35,7 @@ enum McBrushedController {
 
 struct McBrushedState {
   uint8_t systemState;
+  int16_t mcuTemperatureC;
   uint8_t fault;
   uint8_t drv8873sFaultReg;
   uint8_t drv8873sDiagReg;

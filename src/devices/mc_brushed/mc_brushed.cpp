@@ -110,15 +110,16 @@ void McBrushed::handleFrame(const uint16_t baseId, const uint8_t *data,
   const can_message_t &pidMsg =
       mc_brushed_dbc_messages[MC_BRUSHED_CAN_DBC_IDX_CONTROLS_CONFIG_RESPONSE];
   const can_message_t &dtMsg =
-      mc_brushed_dbc_messages[MC_BRUSHED_CAN_DBC_IDX_DATETIME_GET_RESPONSE];
+      mc_brushed_dbc_messages[MC_BRUSHED_CAN_DBC_IDX_DATETIME_RESPONSE];
   const can_message_t &versionMsg =
-      mc_brushed_dbc_messages[MC_BRUSHED_CAN_DBC_IDX_VERSION_GET_RESPONSE];
+      mc_brushed_dbc_messages[MC_BRUSHED_CAN_DBC_IDX_VERSION_RESPONSE];
 
   if (baseId == stateMsg.message_id && dlc >= stateMsg.dlc) {
     _state.systemState = (uint8_t)decodeSignal(stateMsg, 0, data);
-    _state.fault = (uint8_t)decodeSignal(stateMsg, 1, data);
-    _state.drv8873sFaultReg = (uint8_t)decodeSignal(stateMsg, 2, data);
-    _state.drv8873sDiagReg = (uint8_t)decodeSignal(stateMsg, 3, data);
+    _state.mcuTemperatureC = (int16_t)decodeSignal(stateMsg, 1, data);
+    _state.fault = (uint8_t)decodeSignal(stateMsg, 2, data);
+    _state.drv8873sFaultReg = (uint8_t)decodeSignal(stateMsg, 3, data);
+    _state.drv8873sDiagReg = (uint8_t)decodeSignal(stateMsg, 4, data);
     _state.lastUpdateMs = now;
   } else if (baseId == sensorMsg.message_id && dlc >= sensorMsg.dlc) {
     _sensor.drv8873sIpropi = (uint16_t)decodeSignal(sensorMsg, 0, data);

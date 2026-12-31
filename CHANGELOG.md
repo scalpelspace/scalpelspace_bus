@@ -10,7 +10,7 @@
     * [v0.1.0 (2026-07-14)](#v010--2026-07-14-)
     * [v0.1.1 (2026-07-15)](#v011--2026-07-15-)
     * [v0.2.0 (2026-09-01)](#v020--2026-09-01-)
-    * [v0.2.1 (TBD)](#v021--tbd-)
+    * [v0.2.1 (2026-12-31)](#v021--2026-12-31-)
 <!-- TOC -->
 
 </details>
@@ -44,8 +44,8 @@
 
 ---
 
-## [v0.2.1 (TBD)](https://github.com/scalpelspace/scalpelspace_bus/releases/tag/v0.2.1)
+## [v0.2.1 (2026-12-31)](https://github.com/scalpelspace/scalpelspace_bus/releases/tag/v0.2.1)
 
 - Update vendored sources for `can_driver` v0.7.0: `momentum_driver` v0.6.0,
-  `mc_stepper_driver` v0.4.0 and `mc_brushed_driver` v0.3.0.
+  `mc_stepper_driver` v0.4.0 and `mc_brushed_driver` v0.4.0.
 - Fix minor Markdown formatting consistency.
