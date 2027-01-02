@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/can_driver
- * Version: 3329259 (ref: v0.7.0)
+ * Version: f3266f9 (ref: v0.7.1)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -21,6 +21,12 @@
 #include "can_id.h"
 #include <stdbool.h>
 #include <stdint.h>
+
+/** CPP guard open. ***********************************************************/
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** Public types. *************************************************************/
 
@@ -124,5 +130,11 @@ bool can_id_allocatee_start(allocatee_config_t allocatee);
  * @brief Run CAN ID allocatee state machine.
  */
 void can_id_allocatee_state_machine(void);
+
+/** CPP guard close. **********************************************************/
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

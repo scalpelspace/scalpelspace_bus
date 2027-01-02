@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/can_driver
- * Version: 3329259 (ref: v0.7.0)
+ * Version: f3266f9 (ref: v0.7.1)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -13,8 +13,6 @@
  */
 
 /** Includes. *****************************************************************/
-
-#include <math.h>
 
 #include "can_driver.h"
 
@@ -30,20 +28,33 @@ static int32_t sign_extend_u32(const uint32_t raw_value,
 
 static uint32_t clamp_raw(double physical_value, const uint8_t length_bits,
                           const bool is_signed) {
-  const double low = is_signed ? -(double)(1u << (length_bits - 1)) : 0.0;
-  const double high =
-      is_signed ? (double)((1u << (length_bits - 1)) - 1u)
-                : (double)((length_bits == 32) ? 0xFFFFFFFFu
-                                               : ((1u << length_bits) - 1u));
-  if (physical_value < low)
-    physical_value = low;
-  if (physical_value > high)
-    physical_value = high;
-  const long long r = llround(physical_value); // Round before cast.
-  if (r < 0) {
-    return (uint32_t)r; // Two's complement bit pattern is preserved by cast.
-  }
-  return (uint32_t)r;
+  // Fixed-width shifts, int is only 16-bit on AVR (1u << 16 is undefined).
+  const uint32_t high_raw =
+      is_signed ? (UINT32_C(1) << (length_bits - 1)) - 1u
+                : ((length_bits == 32) ? UINT32_MAX
+                                       : (UINT32_C(1) << length_bits) - 1u);
+  const uint32_t low_raw = is_signed ? ~high_raw : 0u; // Two's complement.
+
+  // Compare magnitudes so a single limit check covers both signs. The negative
+  // limit is 1 larger than the positive limit when signed, 0 when unsigned.
+  const bool is_negative = physical_value < 0.0;
+  const double magnitude = is_negative ? -physical_value : physical_value;
+  const uint32_t limit = is_negative ? 0u - low_raw : high_raw;
+
+  // Saturate to the integer limits. Where double is 32-bit (AVR) a limit wider
+  // than 24 bits rounds up to the next power of 2, converting it back to an
+  // integer would wrap.
+  if (magnitude >= (double)limit)
+    return is_negative ? low_raw : high_raw;
+  if (!(magnitude > 0.0))
+    return 0u; // Zero or NaN (fails every comparison), casting NaN is undefined.
+
+  // Round half away from zero. Done here as not all C libraries provide
+  // llround() (avr-libc), the magnitude always fits in 32 bits at this point.
+  uint32_t r = (uint32_t)magnitude;
+  if (magnitude - (double)r >= 0.5)
+    r++;
+  return is_negative ? 0u - r : r; // Two's complement.
 }
 
 static uint32_t extract_raw32(const can_signal_t *signal, const uint8_t *data) {
@@ -109,7 +120,7 @@ void pack_signal_raw32(const can_signal_t *signal, uint8_t *data,
 
   // Mask raw_value to width (safe when bit_length == 32).
   if (signal->bit_length < 32) {
-    raw_value &= (uint32_t)((1u << signal->bit_length) - 1u);
+    raw_value &= (UINT32_C(1) << signal->bit_length) - 1u;
   }
 
   for (uint32_t i = 0; i < signal->bit_length; ++i) {

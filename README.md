@@ -18,7 +18,7 @@ ScalpelSpace SPI-CAN breakout (MCP2518FD).
         * [4.2 Assignment Strategies](#42-assignment-strategies)
         * [4.3 Mixed-Device Buses](#43-mixed-device-buses)
     * [5 Library Architecture](#5-library-architecture)
-        * [5.2 Custom Transports](#52-custom-transports)
+        * [5.1 Custom Transports](#51-custom-transports)
     * [6 Limitations](#6-limitations)
 <!-- TOC -->
 
@@ -36,18 +36,27 @@ nodes and expose typed command and telemetry APIs:
 ```cpp
 #include <scalpelspace_bus.h>
 
+// UIDs from the uid_scan example: {uid_0, uid_1, uid_2, node_id}.
+static const ScalpelBusNodeIdEntry NODE_ID_TABLE[] = {
+    {0x1A2B, 0x3C4D, 0x5E6F, 1}, // MC Stepper.
+    {0x7788, 0x99AA, 0xBBCC, 2}, // Momentum.
+};
+
 ScalpelBus bus(10);      // SPI-CAN breakout chip-select pin.
 McStepper stepper(bus);  // Device handles register against the bus.
 MomentumCan imu(bus);
 
 void setup() {
-  bus.begin();           // Discovery + node ID assignment + binding.
+  bus.useUidTableAllocation(NODE_ID_TABLE, 2);
+  bus.begin();           // Discovery + node ID assignment.
+  stepper.attach(1);     // Bind handles to the reserved node IDs.
+  imu.attach(2);
   stepper.moveTo(3.14f); // rad.
 }
 
 void loop() {
   bus.poll();            // Service CAN + refresh telemetry caches.
-  float heading = imu.quaternion().z;
+  float quatZ = imu.quaternion().z;
 }
 ```
 
@@ -134,19 +143,20 @@ This library implements **only the allocator** side of the protocol, and it
 assumes it owns the bus's node ID space:
 
 - `begin()` and `rediscover()` always broadcast `DISCOVER` and assign node IDs
-  to every unassigned device that responds. There is no passive join mode: a
-  ScalpelBus host never attaches to a bus as a mere observer or device.
+  to every device that responds, including devices that already hold one. Only
+  devices with a fixed (hardcoded) node ID are left unchanged. There is no
+  passive join mode: a ScalpelBus host never attaches to a bus as a mere
+  observer or device.
 - Exactly one allocator may exist per bus. Never connect a ScalpelBus host to a
-  live bus that already has a owner (another Arduino running this library, or
+  live bus that already has an owner (another Arduino running this library, or
   any other allocator implementation).
 
-Connecting a second allocator to a live bus fails subtly rather than loudly:
-devices that already hold node IDs ignore the new discovery, so the bus looks
-undisturbed -- but any device that missed the original owner's discovery window
-will answer the intruder and take an ID from the second owner's numbering, which
-can collide with an ID the original owner already assigned. Two devices then
-transmit under the same CAN IDs. Concurrent discovery windows from two owners
-also corrupt each other's allocation sessions.
+Connecting a second allocator to a live bus can renumber it: devices that
+already hold node IDs answer the new discovery, and all except those with a
+fixed node ID accept a new one from the second owner. The original owner is not
+notified and keeps using the old node IDs, so its commands, **including motor
+commands, can reach the wrong device**. Concurrent discovery windows from two
+owners also corrupt each other's allocation sessions.
 
 The **allocatee (device/node) role is intentionally not provided** and must be
 custom implemented. An allocatee is conceptually a device on someone else's bus,
@@ -192,10 +202,11 @@ prints ready-to-paste table entries.
 
 ### 4.3 Mixed-Device Buses
 
-Positional binding is deterministic only when the binding order cannot be
-confused (single device, or all devices the same product). With different
-products on one bus, use the UID table strategy plus explicit `attach()` as
-above; the `mixed_bus` example shows the full pattern. Nodes can also be
+Positional binding follows discovery order under every assignment strategy, so
+it is deterministic only with a single device on the bus. Several devices of the
+same product can also swap handles between power cycles. With more than one
+device, use the UID table strategy plus explicit `attach()` as shown in
+[4.2 Assignment Strategies](#42-assignment-strategies). Nodes can also be
 identified at runtime by product: `bus.probeVersion(nodeId, v)` returns the
 firmware version and a product identifier character.
 
@@ -219,9 +230,9 @@ Device layers are independent: handles you never instantiate are discarded by
 linker garbage collection, so unused devices cost near-zero flash.
 
 The vendored sources (`src/can_driver/` and the `*_can_dbc.*` files under
-`src/devices/`) are copies from their upstream repos, refreshed internal CI.
+`src/devices/`) are copies from their upstream repos, refreshed by internal CI.
 
-### 5.2 Custom Transports
+### 5.1 Custom Transports
 
 The protocol stack talks to the wire through the `ScalpelCanTransport`
 interface. To use a different classic CAN controller, implement the interface

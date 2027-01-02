@@ -82,8 +82,9 @@ public:
    * @brief Initialize the CAN controller and run node ID allocation.
    *
    * Acts as the bus master: always broadcasts discovery and assigns node
-   * IDs to every unassigned device. Never call this on a bus that already
-   * has another allocator.
+   * IDs to every device that responds, including devices that already hold
+   * one (fixed node IDs excepted, see below). Never call this on a bus that
+   * already has another allocator, it can renumber that bus.
    *
    * Broadcasts DISCOVER, collects node advertisements for
    * @p discoveryWindowMs, assigns node IDs using the selected strategy
@@ -91,9 +92,9 @@ public:
    * mappings), then waits up to @p ackTimeoutMs for every node to ACK.
    * Registered device handles are then bound positionally in discovery
    * order: the first constructed handle gets the first discovered node,
-   * and so on. Positional binding is only deterministic when all devices
-   * are the same product or the bus has a single device; on mixed buses
-   * use useUidTableAllocation() and bind explicitly with
+   * and so on. Positional binding is only deterministic when the bus has a
+   * single device; with more than one (even of the same product) use
+   * useUidTableAllocation() and bind explicitly with
    * ScalpelBusDevice::attach().
    *
    * Nodes configured with a fixed (hardcoded) node ID keep it: they are

@@ -11,6 +11,7 @@
     * [v0.1.1 (2026-07-15)](#v011--2026-07-15-)
     * [v0.2.0 (2026-09-01)](#v020--2026-09-01-)
     * [v0.2.1 (2027-01-02)](#v021--2027-01-02-)
+    * [v0.2.2 (2027-01-02)](#v022--2027-01-02-)
 <!-- TOC -->
 
 </details>
@@ -49,3 +50,20 @@
 - Update vendored sources for `can_driver` v0.7.0: `momentum_driver` v0.6.0,
   `mc_stepper_driver` v0.4.0 and `mc_brushed_driver` v0.4.0.
 - Fix minor Markdown formatting consistency.
+
+---
+
+## [v0.2.2 (2027-01-02)](https://github.com/scalpelspace/scalpelspace_bus/releases/tag/v0.2.2)
+
+- Update vendored sources for `can_driver` v0.7.1: `momentum_driver` v0.6.1,
+  `mc_stepper_driver` v0.4.1 and `mc_brushed_driver` v0.4.1.
+    - Fix `McStepper::command()` and `McBrushed::command()` targets on AVR
+      boards (via `can_driver` v0.7.1).
+        - Negative targets were sent as 0.
+        - Velocity and position targets were limited to 65.535, brushed torque
+          targets to 6.5535.
+    - Fix node IDs 16 to 30 already in use being assigned to another node on AVR
+      boards (via `can_driver` v0.7.1).
+    - Remove the AVR `llround()` shim (`avr_llround.c`), no longer required by
+      `can_driver`.
+- Update `README.md` for documentation corrections.

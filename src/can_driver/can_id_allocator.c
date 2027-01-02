@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/can_driver
- * Version: 3329259 (ref: v0.7.0)
+ * Version: f3266f9 (ref: v0.7.1)
  * Synced by CI tooling.
  *******************************************************************************
  */
@@ -102,7 +102,7 @@ static int16_t search_received_uids(const uint16_t uid_0, const uint16_t uid_1,
 static can_node_id_t next_free_node_id(can_node_id_t next_free,
                                        const uint32_t reserved_mask) {
   while (next_free <= CAN_ID_MAX_NODES &&
-         (reserved_mask & (uint32_t)(1u << next_free))) {
+         (reserved_mask & (UINT32_C(1) << next_free))) {
     next_free++;
   }
   return next_free;
@@ -223,7 +223,7 @@ void can_rx_can_id_allocator_advertise(const can_header_t *header,
     // reassignable while still unassigned has no ID to reserve, it is simply
     // skipped (misconfiguration, can_id_allocatee_start() rejects it locally).
     if (rx_node_id_in_can_id != CAN_ID_NODE_ID_UNASSIGNED) {
-      reserved_node_ids |= (uint32_t)(1u << rx_node_id_in_can_id);
+      reserved_node_ids |= (UINT32_C(1) << rx_node_id_in_can_id);
     }
   }
 
@@ -422,9 +422,9 @@ void can_id_strategy_uid_table(const node_id_assignment_ctx_t *ctx,
 
         // Only accept valid, unclaimed Node IDs.
         if (mapped >= 1u && mapped <= CAN_ID_MAX_NODES &&
-            !(claimed & (uint32_t)(1u << mapped))) {
+            !(claimed & (UINT32_C(1) << mapped))) {
           node_ids_out[i] = mapped;
-          claimed |= (uint32_t)(1u << mapped);
+          claimed |= (UINT32_C(1) << mapped);
         }
         break;
       }
@@ -444,7 +444,7 @@ void can_id_strategy_uid_table(const node_id_assignment_ctx_t *ctx,
 
     if (next_free <= CAN_ID_MAX_NODES) {
       node_ids_out[i] = next_free;
-      claimed |= (uint32_t)(1u << next_free);
+      claimed |= (UINT32_C(1) << next_free);
       next_free++;
     }
     // If next_free > 30 the bus is full; node_ids_out[i] stays 0 (unassigned).
@@ -510,7 +510,7 @@ void can_id_allocator_state_machine(void) {
       // reassignment (defensive against a custom strategy that ignores
       // node_id_assignment_ctx_t::reserved_mask).
       if (assigning_node_ids[i] > CAN_ID_MAX_NODES ||
-          (reserved_node_ids & (uint32_t)(1u << assigning_node_ids[i]))) {
+          (reserved_node_ids & (UINT32_C(1) << assigning_node_ids[i]))) {
         assigning_node_ids[i] = CAN_ID_NODE_ID_UNASSIGNED;
         continue;
       }

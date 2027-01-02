@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/mc_brushed_driver
- * Version: 29edd95 (ref: v0.4.0)
+ * Version: 7898cd6 (ref: v0.4.1)
  * Synced by CI tooling.
  *******************************************************************************
  */

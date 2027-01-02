@@ -1,7 +1,7 @@
 /*******************************************************************************
  * VENDORED FILE - DO NOT EDIT.
  * Source: https://github.com/scalpelspace/mc_stepper_driver
- * Version: 14297ac (ref: v0.4.0)
+ * Version: 5c10833 (ref: v0.4.1)
  * Synced by CI tooling.
  *******************************************************************************
  */
